@@ -3,6 +3,7 @@ name: Keshin Studio desktop build
 on:
   workflow_dispatch:
   push:
+    branches: [feature/keshin-studio-desktop-site]
     tags:
       - "studio-v*"
 
