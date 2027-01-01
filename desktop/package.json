@@ -1,0 +1,14 @@
+{
+  "name": "keshin-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cross-platform desktop shell for Keshin2D Unlimited",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.5"
+  }
+}
