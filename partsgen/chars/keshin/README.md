@@ -2,29 +2,34 @@
 
 Source artwork: `src.png` (user-provided reference).
 
-## Locked design
-- Dusty pink twin-tail hair with lavender / icy-blue gradient tips.
-- Oversized burgundy/navy tartan bow with white trim.
-- One blue eye clearly visible; the other is partly covered by sweeping bangs.
+## Design lock
+- Dusty pink twin-tail hair fading to lavender and icy blue.
+- Oversized burgundy/navy tartan head bow with white trim.
+- Asymmetric bangs: the image-left eye is mostly covered; the image-right blue eye remains visible.
 - Burgundy/navy tartan dress, white ruffles, puffed sleeves, teal neck bow and red jewel.
 - Brown belt with gold compass-star buckle.
 - Tartan thigh-high stockings, white ruffled bands and burgundy bows.
 - Navy buckle boots with gold wing ornaments.
-- Preserve the original gentle smile, delicate linework, palette and full-body proportions.
+- Preserve the original gentle expression, pose, palette, linework and full-body proportions.
 
-## Production plan
-Follow `partsgen/MASTER_PROMPT.md`, `partsgen/WORKFLOW.md` and the stage documents in `partsgen/workflow/`. Use `usagi` as the full-body format-2 reference, not as an appearance reference.
+## Production stages
+1. Generate and approve `00f_full`, `00_base`, and `01_base_nohair` from the supplied source.
+2. Run full-body fitting and 3x upscale; measure the face and eye boxes from the approved base images.
+3. Generate `03_front_hair`, `04_back_hair`, and `11_neck_down`.
+4. Define the layered hair geometry from the approved `00_base_3x`; do not copy Usagi's coordinates.
+5. Generate eye/mouth key sheets and expression sheets; measure and verify them before model export.
+6. Build, audit, calibrate, run full regression and approve the result.
 
-The first generated approval image must be reviewed before any large batch. Then create the hair key visual and independently layered hair (head crown, left/right side locks, asymmetric bangs, back-head base, long left/right back hair). Body, sleeves, hands, skirt tiers, stockings and boots must be separately movable where the engine supports it.
+## Safety against false completion
+- Never use placeholder eye boxes or guessed facial coordinates for a final model.
+- Never mark a generated sheet as independently rigged layers.
+- Never export a release model until `PY ready keshin` succeeds and the user-approved visual review is recorded.
 
-Do not invent face/eye coordinates. Measure them from the accepted `00_base` and `01_base_nohair` outputs before populating the final boxes in `char.json`.
-
-## Current status
+## Status
 - [x] Source image uploaded and verified.
-- [ ] Base full-body and no-hair reference images generated and approved.
-- [ ] Hair key visual and layers generated.
+- [x] Initial generation prompts and design constraints prepared.
+- [ ] Base full-body / face / no-hair references generated and approved.
+- [ ] Hair key visual and layered hair geometry approved.
 - [ ] Face, eye and mouth key sheets generated and measured.
-- [ ] Body / outfit layers generated and rigged.
-- [ ] Model built, verified and approved.
-
-The final model is not complete until the full workflow and movement regression checks pass.
+- [ ] Body and outfit layers generated and rigged.
+- [ ] Model built, audited and approved.
