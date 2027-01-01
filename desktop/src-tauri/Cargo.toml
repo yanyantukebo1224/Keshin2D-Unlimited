@@ -1,0 +1,12 @@
+[package]
+name = "keshin-studio"
+version = "0.1.0"
+description = "Keshin Studio desktop application"
+authors = ["Keshin Studio contributors"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
