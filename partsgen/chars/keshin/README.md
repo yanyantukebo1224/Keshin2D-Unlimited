@@ -1,26 +1,30 @@
-# Keshin — original VTuber avatar
+# Keshin — dedicated full-body avatar
 
-This folder is the dedicated character project for the supplied pink-haired tartan character.
+Source artwork: `src.png` (user-provided reference).
 
-## Source artwork
+## Locked design
+- Dusty pink twin-tail hair with lavender / icy-blue gradient tips.
+- Oversized burgundy/navy tartan bow with white trim.
+- One blue eye clearly visible; the other is partly covered by sweeping bangs.
+- Burgundy/navy tartan dress, white ruffles, puffed sleeves, teal neck bow and red jewel.
+- Brown belt with gold compass-star buckle.
+- Tartan thigh-high stockings, white ruffled bands and burgundy bows.
+- Navy buckle boots with gold wing ornaments.
+- Preserve the original gentle smile, delicate linework, palette and full-body proportions.
 
-Place the approved transparent full-body source image here as `src.png`.
-The generated concept image is a visual reference only until the source PNG is committed. Do not treat it as a rigged model.
+## Production plan
+Follow `partsgen/MASTER_PROMPT.md`, `partsgen/WORKFLOW.md` and the stage documents in `partsgen/workflow/`. Use `usagi` as the full-body format-2 reference, not as an appearance reference.
 
-## Design locks
+The first generated approval image must be reviewed before any large batch. Then create the hair key visual and independently layered hair (head crown, left/right side locks, asymmetric bangs, back-head base, long left/right back hair). Body, sleeves, hands, skirt tiers, stockings and boots must be separately movable where the engine supports it.
 
-- Pink twin-tail hair with lavender/blue tips.
-- Oversized burgundy/navy tartan bow.
-- Burgundy, navy and violet tartan outfit with white ruffles.
-- Teal neck bow and gold compass/star belt ornament.
-- Tartan thigh-highs and navy buckle boots.
-- Preserve the original face, eye color, hairstyle, costume silhouette and ornament placement.
-- Full-body model, front-facing neutral pose; no redesign or added accessories.
+Do not invent face/eye coordinates. Measure them from the accepted `00_base` and `01_base_nohair` outputs before populating the final boxes in `char.json`.
 
-## Model target
+## Current status
+- [x] Source image uploaded and verified.
+- [ ] Base full-body and no-hair reference images generated and approved.
+- [ ] Hair key visual and layers generated.
+- [ ] Face, eye and mouth key sheets generated and measured.
+- [ ] Body / outfit layers generated and rigged.
+- [ ] Model built, verified and approved.
 
-Use the repository's `partsgen` pipeline and the `usagi` full-body workflow as the technical reference. Create separate, independently movable layers for face, eyes, mouth, front/back hair, twin tails, bow, torso, sleeves, hands, skirt layers, legs, stockings and boots. Add physics only after clean layer masks and occlusion fills are approved.
-
-## Important
-
-The supplied source artwork and generated concept are not automatically licensed for redistribution. Keep the model private until the owner confirms the rights and the final generated assets' usage terms.
+The final model is not complete until the full workflow and movement regression checks pass.

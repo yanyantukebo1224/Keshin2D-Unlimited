@@ -1,0 +1,72 @@
+{
+  "_comment": "Keshin dedicated full-body avatar setup. Face geometry is provisional and must be measured from approved generated references before model build.",
+  "format": 2,
+  "creation": {
+    "scope": "full",
+    "legs": "ik",
+    "features": [],
+    "traits": [
+      "Preserve the source character identity and face: pink hair, one visible blue eye with the other eye partly covered by sweeping bangs.",
+      "Very large burgundy and navy tartan bow on top of the head, with white lace trim.",
+      "Long twin-tail pink hair fading to lavender and pale blue at the tips.",
+      "Burgundy and navy tartan dress with white ruffles, puffed sleeves, teal neck bow and red jewel.",
+      "Brown waist belt with a gold compass-star buckle.",
+      "Matching tartan thigh-high stockings with white ruffled bands and burgundy bows.",
+      "Navy boots with gold buckles and small gold wing ornaments.",
+      "Preserve the original warm, delicate anime illustration linework, colors, shading and proportions.",
+      "Full body, front-facing neutral standing pose; retain the source's slight leg crossing and relaxed outstretched hands."
+    ],
+    "style_review": true,
+    "style_notes": {
+      "common": ["Fine, clean anime illustration linework; soft painterly highlights; detailed tartan fabric."],
+      "skin": ["Light warm skin, subtle blush, soft shading."],
+      "hair": ["Dusty rose pink with lavender and icy blue gradient tips; long twin tails; large tartan bow."],
+      "eye": ["Visible eye is vivid blue with detailed iris and delicate lashes; preserve the partly hair-covered opposite eye."],
+      "mouth": ["Small, gentle closed smile."],
+      "body": ["Tartan dress with teal bow, white ruffles, compass belt, tartan stockings and navy buckled boots."]
+    }
+  },
+  "style": "cute",
+  "auto_calib": true,
+  "iris_hue": [185, 255],
+  "iris_vmin": 0.35,
+  "eyeL": {"box": [0, 0, 0, 0], "polys": []},
+  "eyeR": {"box": [0, 0, 0, 0], "polys": []},
+  "build": {
+    "seed_head": [1536, 900],
+    "seed_neck": [1536, 1900],
+    "brow_L": [0, 0, 0, 0],
+    "brow_R": [0, 0, 0, 0],
+    "nose": [0, 0, 0, 0],
+    "mouth": [0, 0, 0, 0]
+  },
+  "skip_hair_diff": true,
+  "headRound": {"auto": true},
+  "tune": {
+    "yawMax": 23, "upMax": 20.5, "downMax": 22, "rollMax": 25,
+    "depth": 0.85, "sway": 1.8, "solid": 1, "turn": 1.0,
+    "strand": 1, "fluff": 1, "exprLive": 1, "link": 1,
+    "bodyMove": 1, "lash": 1, "browBounce": 1, "faceFit": 1,
+    "mouthFit": 1, "eyeFit": 1, "headTilt": 1, "faceDown": 1,
+    "bodyTurn": 1, "legSway": 1
+  },
+  "params": {"mouthForm": -0.1, "mouthWidth": 0.91, "browShow": 0.55},
+  "browAmp": 22,
+  "lashOver": 0,
+  "lidShadow": [9, 0.42],
+  "extras": {
+    "_comment": "Use required eye/mouth key sheets 61-68. Re-measure all face boxes from 01_base_nohair_3x before running face/key stages.",
+    "jobs": {
+      "61": {"out": "61_key_eye1", "ref": {"name": "eye", "from": "01_base_nohair", "box": [1000, 1000, 2000, 2000], "pad": 0.0, "long": 1536, "bg": [255, 255, 255]}, "sheet": true},
+      "65": {"out": "65_key_eye1b", "ref": {"name": "eye", "from": "01_base_nohair", "box": [1000, 1000, 2000, 2000], "pad": 0.0, "long": 1536, "bg": [255, 255, 255]}, "sheet": true},
+      "63": {"out": "63_key_eye2", "ref": {"name": "eye", "from": "01_base_nohair", "box": [1000, 1000, 2000, 2000], "pad": 0.0, "long": 1536, "bg": [255, 255, 255]}, "sheet": true},
+      "67": {"out": "67_key_eye2b", "ref": {"name": "eye", "from": "01_base_nohair", "box": [1000, 1000, 2000, 2000], "pad": 0.0, "long": 1536, "bg": [255, 255, 255]}, "sheet": true},
+      "62": {"out": "62_mouth_sheet", "ref": {"name": "mouth", "from": "01_base_nohair", "box": [1100, 1500, 1900, 2300], "pad": 0.0, "long": 1536, "bg": [255, 255, 255]}, "sheet": true},
+      "66": {"out": "66_mouth_sheetb", "ref": {"name": "mouth", "from": "01_base_nohair", "box": [1100, 1500, 1900, 2300], "pad": 0.0, "long": 1536, "bg": [255, 255, 255]}, "sheet": true},
+      "64": {"out": "64_mouth_sheet2", "ref": {"name": "mouth", "from": "01_base_nohair", "box": [1100, 1500, 1900, 2300], "pad": 0.0, "long": 1536, "bg": [255, 255, 255]}, "sheet": true},
+      "68": {"out": "68_mouth_sheet2b", "ref": {"name": "mouth", "from": "01_base_nohair", "box": [1100, 1500, 1900, 2300], "pad": 0.0, "long": 1536, "bg": [255, 255, 255]}, "sheet": true}
+    },
+    "layers": [],
+    "physics": []
+  }
+}
