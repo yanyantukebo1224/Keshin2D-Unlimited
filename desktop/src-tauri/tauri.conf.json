@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Keshin Studio",
+  "version": "0.1.0",
+  "identifier": "studio.keshin2d.desktop",
+  "build": {
+    "frontendDist": "../.."
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Keshin Studio",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 900,
+        "minHeight": 620,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "dmg"],
+    "category": "Multimedia",
+    "shortDescription": "Camera-driven 2D avatar studio",
+    "longDescription": "A cross-platform VTuber avatar studio powered by the Keshin2D Unlimited WebGL2 engine.",
+    "icon": []
+  }
+}
