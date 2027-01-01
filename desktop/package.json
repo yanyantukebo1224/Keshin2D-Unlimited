@@ -6,6 +6,7 @@
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",
+    "prepare:assets": "node scripts/prepare-assets.mjs",
     "build": "tauri build"
   },
   "devDependencies": {

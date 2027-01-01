@@ -2,11 +2,6 @@ name: Deploy Keshin Studio site
 
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/keshin-studio-desktop-site]
-    paths:
-      - "site/**"
-      - ".github/workflows/site-pages.yml"
 
 permissions:
   contents: read
@@ -26,8 +21,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-        with:
-          enablement: false
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
