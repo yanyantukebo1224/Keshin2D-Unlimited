@@ -1,0 +1,56 @@
+name: Keshin Studio desktop build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "studio-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build on ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            target: x86_64-pc-windows-msvc
+            artifact: windows
+          - platform: macos-latest
+            target: aarch64-apple-darwin
+            artifact: macos-arm64
+          - platform: macos-13
+            target: x86_64-apple-darwin
+            artifact: macos-x64
+    runs-on: ${{ matrix.platform }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev
+        working-directory: .
+      - name: Install desktop dependencies
+        run: npm install
+      - name: Build application
+        run: npm run build -- --target ${{ matrix.target }}
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: keshin-studio-${{ matrix.artifact }}
+          path: |
+            desktop/src-tauri/target/release/bundle/**
+            desktop/target/release/bundle/**
+          if-no-files-found: warn
+          retention-days: 14
