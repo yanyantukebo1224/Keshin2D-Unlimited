@@ -28,6 +28,9 @@
     "category": "Multimedia",
     "shortDescription": "Camera-driven 2D avatar studio",
     "longDescription": "A cross-platform VTuber avatar studio powered by the Keshin2D Unlimited WebGL2 engine.",
-    "icon": []
+    "icon": [],
+    "macOS": {
+      "entitlements": "./Entitlements.plist"
+    }
   }
 }
